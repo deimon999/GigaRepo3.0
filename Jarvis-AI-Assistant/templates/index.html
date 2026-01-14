@@ -1,0 +1,410 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Nexus - AI Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=999">
+    <link rel="stylesheet" href="/static/css/chat_history.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🔮</div>
+                    <div class="logo-text">NEXUS</div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search knowledge base...">
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" data-view="chat">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="documents">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                            <polyline points="13 2 13 9 20 9"/>
+                        </svg>
+                        <span>Documents</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="notes">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        <span>Notes</span>
+                    </a>
+                                        <a href="#" class="nav-item" data-view="todos">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        <span>To-Do</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="pomodoro">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span>Pomodoro</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="bookmarks">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <span>Bookmarks</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="chat-history">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0 118 0z"/>
+                        </svg>
+                        <span>History</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header">
+                <h2>Chat with Nexus</h2>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="welcome-message">
+                    <h1>🔮 Welcome to Nexus</h1>
+                    <p>Your AI-powered study assistant. Upload documents, ask questions, and get intelligent answers powered by advanced AI.</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="summarizeBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                    Summarize
+                </button>
+                <button id="flashcardsBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                        <polyline points="17 2 12 7 7 2"/>
+                    </svg>
+                    Flashcards
+                </button>
+                <button id="explainBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    Explain
+                </button>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Ask me anything...">
+                    <button id="sendBtn" class="send-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                        Send
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="documentsPanel" class="documents-panel">
+        <div class="documents-header">
+            <h3>📄 Documents</h3>
+            <button class="close-btn" onclick="closePanel()">&times;</button>
+        </div>
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📤</div>
+                <p>Drop PDF or TXT files here or click to browse</p>
+                <button onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                <input type="file" id="fileInput" accept=".pdf,.txt" multiple style="display: none;">
+            </div>
+        </div>
+        <div id="documentsList" class="documents-list"></div>
+        <div style="padding: 20px 32px; border-top: 1px solid var(--border);">
+            <button onclick="reIngestDocuments()" style="width:100%;padding:12px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;transition:all 0.3s;">
+                🔄 INGEST ALL DOCUMENTS NOW
+            </button>
+        </div>
+    </div>
+
+    <div id="notesPanel" class="notes-panel">
+        <div class="notes-header">
+            <h3>📝 Notes</h3>
+            <button class="close-btn" onclick="closePanel()">&times;</button>
+        </div>
+        <div class="notes-search">
+            <input type="text" id="searchNotes" placeholder="Search notes...">
+        </div>
+        <div id="notesList" class="notes-list"></div>
+        <div class="note-form hidden" id="noteFormContainer">
+            <h3 id="noteFormTitle" style="margin-bottom: 20px; color: var(--text-primary);">New Note</h3>
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="noteTitle" class="form-input" placeholder="Enter note title...">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="noteCategory" class="form-select">
+                    <option value="General">General</option>
+                    <option value="Study">Study</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Content</label>
+                <textarea id="noteContent" class="form-textarea" placeholder="Write your note here..."></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" onclick="saveNote()">Save Note</button>
+                <button class="btn-secondary" onclick="cancelNoteEdit()">Cancel</button>
+            </div>
+        </div>
+        <div class="notes-footer" style="padding: 20px 32px; border-top: 1px solid var(--border);">
+            <button class="new-note-btn" onclick="showNewNoteForm()">+ New Note</button>
+        </div>
+    </div>
+
+    <div id="todoPanel" class="todo-panel">
+        <div class="todo-header">
+            <h3>✅ To-Do List</h3>
+            <button class="close-btn" onclick="closePanel()">&times;</button>
+        </div>
+        <div style="padding: 16px 32px; border-bottom: 1px solid var(--border);">
+            <div id="todoStats" style="display: flex; gap: 8px; justify-content: center;"></div>
+        </div>
+        <div class="quick-add-container">
+            <div class="quick-add-form">
+                <input type="text" id="quickAddTodo" placeholder="Add a new task...">
+                <button type="button" id="quickAddBtn">Add</button>
+            </div>
+        </div>
+        <div id="todosList" class="todo-list">
+            <!-- Todos will be rendered here -->
+        </div>
+        <div class="todo-footer">
+            <button id="clearCompleted">Clear Completed</button>
+        </div>
+    </div>
+
+    <!-- Pomodoro Panel -->
+    <div id="pomodoroPanel" class="pomodoro-panel">
+        <div class="pomodoro-header">
+            <h3>⏱️ Pomodoro Timer</h3>
+            <button class="close-btn" onclick="closePanel()">&times;</button>
+        </div>
+        
+        <!-- Today's Stats -->
+        <div style="padding: 16px 32px; border-bottom: 1px solid var(--border);">
+            <div id="pomodoroStats" style="display: flex; gap: 16px; justify-content: center; align-items: center;"></div>
+        </div>
+        
+        <!-- Timer Display -->
+        <div class="pomodoro-timer-container">
+            <div class="pomodoro-circle-container">
+                <svg class="pomodoro-progress-ring" width="200" height="200">
+                    <circle
+                        class="pomodoro-progress-ring-bg"
+                        stroke="var(--border)"
+                        stroke-width="8"
+                        fill="transparent"
+                        r="90"
+                        cx="100"
+                        cy="100"
+                    />
+                    <circle
+                        id="pomodoroProgressCircle"
+                        class="pomodoro-progress-ring-circle"
+                        stroke="var(--accent-primary)"
+                        stroke-width="8"
+                        fill="transparent"
+                        r="90"
+                        cx="100"
+                        cy="100"
+                        style="stroke-dasharray: 565.48; stroke-dashoffset: 565.48;"
+                    />
+                </svg>
+                <div class="pomodoro-timer-content">
+                    <div id="pomodoroSessionType" class="pomodoro-session-type">🎯 Focus Session</div>
+                    <div id="pomodoroTimerDisplay" class="pomodoro-time-display">25:00</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Task Input -->
+        <div class="pomodoro-task-section">
+            <input 
+                type="text" 
+                id="pomodoroTaskInput" 
+                class="form-input" 
+                placeholder="What are you working on?"
+                style="margin-bottom: 20px;"
+            >
+        </div>
+        
+        <!-- Controls -->
+        <div class="pomodoro-controls">
+            <button id="pomodoroStartBtn" class="btn-pomodoro btn-pomodoro-start">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                Start
+            </button>
+            <button id="pomodoroPauseBtn" class="btn-pomodoro btn-pomodoro-pause" style="display:none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="6" y="4" width="4" height="16"/>
+                    <rect x="14" y="4" width="4" height="16"/>
+                </svg>
+                Pause
+            </button>
+            <button id="pomodoroResetBtn" class="btn-pomodoro btn-pomodoro-reset">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                    <path d="M21 3v5h-5"/>
+                </svg>
+                Reset
+            </button>
+            <button id="pomodoroSkipBtn" class="btn-pomodoro btn-pomodoro-skip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 4 15 12 5 20 5 4"/>
+                    <line x1="19" y1="5" x2="19" y2="19"/>
+                </svg>
+                Skip
+            </button>
+        </div>
+    </div>
+
+    <div id="customModal" class="custom-modal hidden">
+        <div class="custom-modal-content">
+            <h3 id="modalTitle">Add New Task</h3>
+            <input type="text" id="modalInput" placeholder="Enter task...">
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="confirmModal()">Add</button>
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookmarks Panel -->
+    <div id="bookmarksPanel" class="bookmarks-panel">
+        <div class="bookmarks-header">
+            <h3>🔖 Bookmarks</h3>
+            <button class="close-btn" onclick="closePanel()">&times;</button>
+        </div>
+        
+        <!-- Bookmarks List -->
+        <div id="bookmarksList" class="bookmarks-list"></div>
+        
+        <!-- Bookmark Form -->
+        <div id="bookmarkFormContainer" class="bookmark-form-container hidden">
+            <div class="bookmark-form-header">
+                <h4 id="bookmarkFormTitle">New Bookmark</h4>
+            </div>
+            <div class="bookmark-form-content">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="bookmarkTitle" class="form-input" placeholder="Enter title...">
+                </div>
+                <div class="form-group">
+                    <label>URL *</label>
+                    <input type="url" id="bookmarkUrl" class="form-input" placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="bookmarkDescription" class="form-textarea" placeholder="Optional description..." rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="bookmarkCategory" class="form-select">
+                        <option value="General">General</option>
+                        <option value="Work">Work</option>
+                        <option value="Learning">Learning</option>
+                        <option value="Tools">Tools</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Resources">Resources</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tags</label>
+                    <input type="text" id="bookmarkTags" class="form-input" placeholder="tag1, tag2, tag3">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" onclick="saveBookmark()">Save</button>
+                    <button class="btn-secondary" onclick="cancelBookmarkEdit()">Cancel</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add New Button -->
+        <div class="bookmarks-footer" style="padding: 20px 32px; border-top: 1px solid var(--border);">
+            <button class="new-bookmark-btn" onclick="showNewBookmarkForm()">+ New Bookmark</button>
+        </div>
+    </div>
+
+    <!-- Chat History Panel -->
+    <div id="chatHistoryPanel" class="chat-history-panel">
+        <div class="chat-history-header">
+            <h3>💬 Chat History</h3>
+            <button class="close-btn" onclick="closePanel()">&times;</button>
+        </div>
+        <div class="chat-history-search">
+            <input type="text" id="searchChatHistory" placeholder="Search conversations...">
+        </div>
+        <div id="chatHistoryList" class="chat-history-list"></div>
+        <div class="chat-history-footer" style="padding: 20px 32px; border-top: 1px solid var(--border); display: flex; gap: 12px;">
+            <button class="new-chat-btn" onclick="startNewChat()" style="flex: 1;">+ New Chat</button>
+            <button class="clear-history-btn" onclick="clearAllChatHistory()" style="flex: 1; background: #ef4444;">Clear All</button>
+        </div>
+    </div>
+
+    <!-- Explain Modal -->
+    <div id="explainModal" class="custom-modal hidden">
+        <div class="modal-content">
+            <div class="modal-icon">💡</div>
+            <h3 class="modal-title">Explain Topic</h3>
+            <input type="text" id="explainTopicInput" class="form-input" placeholder="Enter topic to explain..." style="margin-bottom: 20px;">
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-primary" id="explainConfirmBtn">Explain</button>
+                <button class="modal-btn modal-btn-secondary" id="explainCancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/modals.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/documents.js"></script>
+    <script src="/static/js/notes.js"></script>
+    <script src="/static/js/todos.js"></script>
+    <script src="/static/js/pomodoro.js"></script>
+    <script src="/static/js/bookmarks.js"></script>
+    <script src="/static/js/chat_history.js"></script>
+</body>
+</html>
