@@ -50,6 +50,16 @@ health_check.py
 Dataset/
 prepared_dataset/
 split_dataset/
+tmp_*/
+train_sample_videos/
+uploads/
+.venv/
+
+# Other projects (not part of DeepFake-Detection)
+Jarvis-AI-Assistant/
+README.md
+prepared_dataset/
+split_dataset/
 train_sample_videos/
 tmp_checkpoint/
 tmp_debug/
